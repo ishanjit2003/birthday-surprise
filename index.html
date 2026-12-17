@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#170f1b">
+<meta name="description" content="A little birthday surprise, one letter at a time.">
+<title>A Thousand D’s, One You</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="brand">
+<span class="monogram">D</span> Made for you</div>
+<div>Just a little birthday magic <span class="heart">♥</span>
+</div>
+</header>
+<main>
+<section class="copy" aria-live="polite">
+<div id="intro">
+<p class="eyebrow">A birthday surprise</p>
+<h1>A thousand D’s.<br>
+<span>One you.</span>
+</h1>
+<p class="intro">Some people deserve a little more than an ordinary birthday wish. So I made you something using just one letter.</p>
+<button class="primary" id="start">Unwrap your surprise ♡</button>
+<p class="small">Made with a whole lot of D’s and a little bit of magic.</p>
+</div>
+<div id="loading" class="hidden">
+<p class="eyebrow">Here comes the magic</p>
+<h1>One letter<br>
+<span>at a time.</span>
+</h1>
+<p class="intro">Good things take a little time…</p>
+<button class="secondary" id="skip">Skip to portrait</button>
+</div>
+<div id="wish" class="wish hidden">
+<p class="eyebrow">For the birthday girl</p>
+<h1>Happy<br>
+<span>Birthday!</span>
+</h1>
+<p class="intro">Thousands of D’s, but only one you. Wishing you a day as lovely as your smile, and a year full of laughter, little adventures and beautiful memories.</p>
+<p class="wish-note">Keep smiling, keep shining, and never stop being wonderfully you. ♡</p>
+<div class="controls">
+<button class="secondary" id="replay">Replay reveal</button>
+</div>
+</div>
+</section>
+<section class="visual" id="visual">
+<div class="frame" id="frame">
+<canvas id="portrait" width="1248" height="1776" role="img" aria-label="A colorful portrait recreated exclusively with uppercase D letters">
+</canvas>
+<div class="cover">
+<span class="cover-icon">D</span>
+</div>
+</div>
+<div class="framebar" id="framebar">
+<span id="status">The surprise awaits</span>
+<span id="detail">Tap to reveal</span>
+</div>
+</section>
+</main>
+</div>
+<div class="confetti" id="confetti" aria-hidden="true">
+</div>
+<script src="js/portrait-data.js">
+</script>
+<script src="js/app.js">
+</script>
+</body>
+</html>
