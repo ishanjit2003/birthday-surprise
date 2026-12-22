@@ -1,50 +1,34 @@
-# A Thousand D’s, One You
+# In Full Bloom — Birthday Surprise
 
-A static birthday website. This project is the latest revision of the original design: original-color D-only portrait, no frame, softly scattered edges, responsive mobile and desktop layout, original cinematic reveal, touch/mouse ripples, automatic confetti, and a Replay reveal button. The removed save/confetti buttons and final portrait captions/footer remain removed.
+A fully local, dependency-free HTML/CSS/JavaScript canvas animation inspired by glowing floral particle art. It uses the photo-derived color samples from the previous birthday project, not an original photograph file.
 
-## Project files
+## Animation sequence
 
-```
-a-thousand-ds-source/
-├── index.html          # Page content and birthday message
-├── css/
-│   └── styles.css      # Colors, typography, and responsive layout
-├── js/
-│   ├── portrait-data.js # Original-color RGB samples from the supplied photo
-│   └── app.js          # Canvas portrait, reveal, touch ripples, and confetti
-├── tests/
-│   └── smoke.cjs       # Simulated logic tests (Node.js)
-└── README.md
-```
+- 0–2.2 s: glowing ASCII characters gather into a nine-bloom mixed bouquet (roses, sunflowers, lilies, tulips, daisies and orchids).
+- 0–7.4 s: the perspective camera completes a 360-degree orbit as the flowers form and bloom.
+- 7.4–12.2 s: a slow 4.8-second staggered breakup and fall of the ASCII characters, with short vibration cues on supported hardware.
+- 12.2–18.4 s: over 6.2 seconds, the characters transform into D letters and progressively settle from top to bottom into the original-colour portrait, accompanied by brief vibration cues.
+- 18.4 s: a stationary, frameless portrait made only of uppercase D letters, plus the birthday message and automatic confetti. Three amber, pink and blue ASCII butterflies fly around both the bouquet and the final portrait, with independently flapping wings. They remain animated after the reveal (or stationary with reduced motion).
 
-## Run locally
+The bouquet uses 34,008 procedural ASCII samples, including 15,000 extra fine-detail glyphs for individually sculpted petals, seed spirals, stamens, veins, freckling and leaf textures. The detail-only glyphs disperse and fade as the original portrait forms. An adaptive drawing budget lowers the extra detail on slower devices. The flowers use actual ASCII character glyphs, and the final portrait uses the exact positions, colours and opacity of the previous D-letter design. Mobile uses fewer moving glyphs during the bouquet phase for performance, but retains every final portrait sample. It honors reduced-motion preferences.
 
-1. Extract the ZIP.
-2. Open `index.html` in Chrome, Firefox, Edge, or Safari.
-3. Click **Unwrap your surprise**.
+## Run / deploy
 
-No build command, npm package, server, framework, or network request is needed. For development, open the folder in VS Code; optionally use Live Server or run `python -m http.server 8000` in the project directory and visit `http://localhost:8000`.
+Open index.html in a browser, or upload the contents of this folder (index.html, css/, js/, assets/) to your existing GitHub Pages repository root. For your friend's privacy, remember that the embedded portrait samples can be decoded by anyone with access to the code.
 
 ## Customize
 
-- **Birthday wish and heading:** edit the sections with IDs `intro` and `wish` in `index.html`.
-- **Colors and layout:** edit `css/styles.css`. The color palette starts at `:root`; mobile layout rules are in the media queries.
-- **Reveal timing:** edit `js/app.js`; the 6.5-second reveal duration is set by `t/6.5`.
-- **Letter scatter / opacity:** edit the glyph-generation loop in `js/app.js`. Preserve the canvas dimensions and the 132 × 144 RGB sampling grid.
-- **Portrait data:** `js/portrait-data.js` holds a Base64-encoded array with 57,024 RGB bytes (132 × 144 × 3). The original full-size photograph is not included; the samples are sufficient to draw the portrait.
+- index.html: intro and birthday message.
+- css/styles.css: visual styling and responsive layout.
+- js/animation.js: particle geometry, timing (FORM, ORBIT, BREAK, ASSEMBLE), camera, and portrait rendering.
+- js/portrait-data.js: 132 × 144 RGB sample grid derived from her supplied photograph.
 
-## Hosting
+## Music
 
-It is a static site. Deploy the contents of this folder to any static host, or put them at the root of a GitHub Pages repository. Keep the relative paths intact. Once hosted, the page can be opened from a normal link on a phone.
+A 31-second excerpt (starting at 0:26) of your supplied Girls Like You recording fades in and out. The first chorus is intended to coincide approximately with the D-letter formation; the music continues briefly after the birthday wish appears. Playback starts only on the opening tap, as required by most mobile browsers. The small music icon allows pausing or resuming; replay restarts the excerpt unless music has been paused. The site still works if audio is blocked or fails.
 
-Privacy: the embedded RGB sample data represents the supplied photograph and can be decoded by someone with access to the site's assets. Use restricted hosting or get her permission before making it public. There are no uploads, analytics, or external services in the page itself.
+- assets/birthday-music.mp3: the trimmed audio with built-in fades. It is the only audio shipped.
 
-## Test
+No installation, backend, API, or external assets are needed. Only publish the recording and photo-derived portrait if you have the necessary permission.
 
-With Node.js installed, run:
-
-```
-node tests/smoke.cjs
-```
-
-The test checks the data length, resource paths, and simulated mobile and desktop reveal/replay logic. It does not replace a visual test in actual phone and desktop browsers.
+Haptics use the browser Vibration API after the start-button interaction. They are optional, subject to browser/device support, and stop when hidden, skipped or replayed. Unsupported devices receive the visual light pulses only.
